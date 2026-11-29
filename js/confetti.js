@@ -3,7 +3,7 @@
   function burst(opts) {
     const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
-    const big = opts && opts.big;
+    const big = opts && opts.big, mini = opts && opts.mini;
     const cv = document.createElement('canvas');
     cv.className = 'confetti';
     document.body.appendChild(cv);
@@ -11,15 +11,15 @@
     const dpr = Math.min(global.devicePixelRatio || 1, 2);
     const W = (cv.width = innerWidth * dpr), H = (cv.height = innerHeight * dpr);
     const colors = ['#ff4f98', '#ff8fc0', '#ffc2dc', '#a98bff', '#ffd36e', '#ffffff'];
-    const n = big ? 170 : 110;
+    const n = mini ? 46 : big ? 170 : 110;
     const ps = [];
     for (let i = 0; i < n; i++) {
       const fromLeft = i % 2 === 0;
       ps.push({
-        x: (fromLeft ? 0.1 : 0.9) * W,
-        y: H * 0.72,
-        vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 7) * dpr,
-        vy: -(9 + Math.random() * 12) * dpr,
+        x: (mini ? 0.5 + (Math.random() - 0.5) * 0.2 : fromLeft ? 0.1 : 0.9) * W,
+        y: H * (mini ? 0.3 : 0.72),
+        vx: mini ? (Math.random() - 0.5) * 12 * dpr : (fromLeft ? 1 : -1) * (2 + Math.random() * 7) * dpr,
+        vy: mini ? -(4 + Math.random() * 8) * dpr : -(9 + Math.random() * 12) * dpr,
         g: 0.32 * dpr,
         s: (6 + Math.random() * 9) * dpr,
         r: Math.random() * 6.28,
@@ -56,7 +56,7 @@
         else { ctx.beginPath(); ctx.arc(0, 0, p.s * 0.4, 0, 6.28); ctx.fill(); }
         ctx.restore();
       });
-      if (dt < (big ? 4200 : 3000)) requestAnimationFrame(frame);
+      if (dt < (big ? 4200 : mini ? 1900 : 3000)) requestAnimationFrame(frame);
       else cv.remove();
     }
     requestAnimationFrame(frame);

@@ -24,6 +24,9 @@
     d.welcome = d.welcome || bi();
     d.program = d.program || { title: bi(), sessions: [] };
     d.program.title = d.program.title || bi();
+    d.program.phases = d.program.phases || [];
+    d.program.phases.forEach((ph) => { ph.title = ph.title || bi(); ph.welcome = ph.welcome || bi(); });
+    d.history = d.history || {};
     d.exercises = d.exercises || [];
     d.exercises.forEach((e) => {
       ['name', 'muscles', 'equipment', 'benefits'].forEach((k) => (e[k] = e[k] || bi()));
@@ -32,6 +35,7 @@
     });
     d.program.sessions.forEach((s) => {
       s.title = s.title || bi(); s.focus = s.focus || bi(); s.items = s.items || [];
+      s.phase = +s.phase || 1;
       s.items.forEach((it) => { it.note = it.note || bi(); it.unit = it.unit || 'reps'; });
     });
     return d;
@@ -63,14 +67,22 @@
   function viewProgram() {
     const exOpts = (sel) => data.exercises.map((e) => `<option value="${esc(e.id)}" ${e.id === sel ? 'selected' : ''}>${esc(e.name.en || e.id)}</option>`).join('');
     return `<div class="pane">
-      <p class="hint">Atur sesi latihan. Isi bahasa Inggris dan Ukraina. Kalau kolom Ukraina kosong, situs menampilkan versi Inggris. Urutan sesi = urutan di situs.</p>
+      <p class="hint">Atur sesi latihan. Isi bahasa Inggris dan Ukraina. Kalau kolom Ukraina kosong, situs menampilkan versi Inggris. Urutan sesi = urutan di situs. Setiap sesi punya nomor <b>Fase</b>; Masha melihat satu fase pada satu waktu di beranda.</p>
+      <details class="card"><summary><h3>🌸 Fase (judul &amp; pesan sambutan)</h3><span class="tag">${data.program.phases.length} fase</span></summary>
+        <p class="hint">Pesan sambutan fase muncul di beranda saat fase itu aktif. Kalau kosong, memakai pesan sambutan umum di tab Profil.</p>
+        ${data.program.phases.map((ph, pi) => `<div class="item">
+          <div class="row">${inp('Nomor fase', `program.phases.${pi}.id`, { type: 'number', num: 1, cls: 's' })}</div>
+          ${dual('Judul fase', `program.phases.${pi}.title`)}
+          ${dual('Pesan sambutan fase (opsional)', `program.phases.${pi}.welcome`, { ta: 1 })}</div>`).join('')}
+        <button class="btn ghost sm" data-act="ph-add">+ Tambah fase</button>
+      </details>
       <div class="grid-cards sessions">${data.program.sessions.map((s, si) => `
       <details class="card" open>
-        <summary><h3>Sesi ${si + 1}: ${esc(s.title.en)}</h3><span class="tag">Minggu ${esc(s.week)}</span></summary>
+        <summary><h3>Sesi ${si + 1}: ${esc(s.title.en)}</h3><span class="tag">Fase ${esc(s.phase)} · Minggu ${esc(s.week)}</span></summary>
         <div class="item tools-row"><div class="tools">
           <button data-act="s-up" data-s="${si}">↑</button><button data-act="s-down" data-s="${si}">↓</button>
           <button data-act="s-dup" data-s="${si}">Duplikat</button><button data-act="s-del" data-s="${si}">Hapus sesi</button></div>
-          <div class="row">${inp('Minggu ke-', `program.sessions.${si}.week`, { type: 'number', num: 1, cls: 's' })}</div>
+          <div class="row">${inp('Fase', `program.sessions.${si}.phase`, { type: 'number', num: 1, cls: 's' })}${inp('Minggu ke-', `program.sessions.${si}.week`, { type: 'number', num: 1, cls: 's' })}</div>
           ${dual('Judul', `program.sessions.${si}.title`)}
           ${dual('Fokus / catatan', `program.sessions.${si}.focus`, { ta: 1 })}
         </div>
@@ -167,11 +179,14 @@
     </div>`;
   }
 
+  let lastProgress = null;
   async function viewProgressLoad() {
     $('#main').innerHTML = '<div class="pane">Memuat…</div>';
     let p = null;
     try { const r = await fetch('api/progress'); if (r.ok) p = await r.json(); } catch (e) {}
     let html = '<div class="pane">';
+    lastProgress = p;
+    if (p) html += '<p><button class="btn ghost sm" data-act="dl-progress">⬇ Download cadangan progress Masha (JSON)</button> <small class="hint">Simpan sebelum mengubah program besar-besaran.</small></p>';
     if (!p) {
       html += '<p class="hint">Belum ada data dari Masha (atau database belum terhubung). Data muncul setelah Masha mencentang set atau menyelesaikan sesi.</p></div>';
       $('#main').innerHTML = html; return;
@@ -255,7 +270,8 @@
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act, S = data && data.program.sessions, si = +b.dataset.s, ii = +b.dataset.i;
-    if (act === 's-add') S.push({ id: 's' + Date.now().toString(36), week: S.length ? S[S.length - 1].week : 1, title: { en: 'New workout', uk: 'Нове тренування' }, focus: bi(), items: [] });
+    if (act === 'ph-add') { const P = data.program.phases; P.push({ id: P.length ? Math.max(...P.map((x) => +x.id || 0)) + 1 : 1, title: { en: 'New phase', uk: 'Нова фаза' }, welcome: bi() }); }
+    else if (act === 's-add') S.push({ id: 's' + Date.now().toString(36), phase: S.length ? S[S.length - 1].phase : 1, week: S.length ? S[S.length - 1].week : 1, title: { en: 'New workout', uk: 'Нове тренування' }, focus: bi(), items: [] });
     else if (act === 's-del') { if (!confirm('Hapus sesi ini?')) return; S.splice(si, 1); }
     else if (act === 's-up') mv(S, si, -1);
     else if (act === 's-down') mv(S, si, 1);
@@ -276,6 +292,11 @@
       if (!confirm('Hapus latihan ini?')) return;
       data.exercises.splice(ii, 1);
       data.exercises.forEach((x) => (x.alternatives = x.alternatives.filter((a) => a !== id)));
+    } else if (act === 'dl-progress') {
+      if (!lastProgress) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(lastProgress, null, 2)], { type: 'application/json' }));
+      a.download = 'progress-masha-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); return;
     } else if (act === 'download') {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -320,7 +341,10 @@
   async function loadData() {
     let d = null;
     try { const r = await fetch('api/content', { cache: 'no-store' }); if (r.ok) d = await r.json(); } catch (e) {}
-    if (!d) d = await (await fetch('data/content.json', { cache: 'no-store' })).json();
+    let base = null;
+    try { base = await (await fetch('data/content.json', { cache: 'no-store' })).json(); } catch (e) {}
+    if (!d) d = base;
+    else if (base) d = window.MG_MERGE.merge(d, base); // pulls in new things shipped with a git push
     data = normalize(d);
   }
   async function enter() {

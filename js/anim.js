@@ -204,6 +204,106 @@
     b: { hip: [128, 102], t: 30, arms: [{ a: [90, 90] }], legs: [{ foot: [150, 190], s: -1 }] },
   };
 
+
+  /* ---------- Phase 2 additions ---------- */
+  // Biceps curl with dumbbells (standing)
+  ANIMS.curl = {
+    dur: 3.2,
+    holds: [{ type: 'db', arm: 0 }],
+    props: P(rect(0, FLOOR - 2, 320, 6, 3, 'fl')),
+    a: { hip: [150, 98], t: -90, arms: [{ a: [92, 90] }], legs: [{ foot: [150, 190], s: -1 }] },
+    b: { hip: [150, 98], t: -90, arms: [{ a: [80, -72] }], legs: [{ foot: [150, 190], s: -1 }] },
+  };
+  // Biceps curl machine (seated, arms on the pad)
+  ANIMS['curl-m'] = {
+    dur: 3.2,
+    holds: [{ type: 'grip', arm: 0 }],
+    props: P(
+      line(104, 56, 104, 150, 12) + line(104, 160, 160, 160, 12) + line(108, 168, 108, 190, 8) +
+        rect(0, FLOOR - 2, 320, 6, 3, 'fl') +
+        line(128, 90, 158, 112, 12) + rect(150, 112, 10, 80, 4, 'bd')
+    ),
+    a: { hip: [120, 144], t: -90, arms: [{ a: [35, 5] }], legs: [{ foot: [166, 190], s: -1 }] },
+    b: { hip: [120, 144], t: -90, arms: [{ a: [35, -78] }], legs: [{ foot: [166, 190], s: -1 }] },
+  };
+  // Triceps pushdown at the cable machine (standing)
+  ANIMS.tricep = {
+    dur: 3.2,
+    holds: [{ type: 'bar', arm: 0, cable: [222, -26] }],
+    props: P(
+      rect(0, FLOOR - 2, 320, 6, 3, 'fl') +
+        line(240, -26, 240, 192, 10) + line(214, -26, 240, -26, 8)
+    ),
+    a: { hip: [150, 98], t: -88, arms: [{ a: [92, -24] }], legs: [{ foot: [150, 190], s: -1 }] },
+    b: { hip: [150, 98], t: -88, arms: [{ a: [92, 84] }], legs: [{ foot: [150, 190], s: -1 }] },
+  };
+  // Triceps extension machine (seated, elbows on the pad)
+  ANIMS['tricep-m'] = {
+    dur: 3.2,
+    holds: [{ type: 'grip', arm: 0 }],
+    props: P(
+      line(104, 56, 104, 150, 12) + line(104, 160, 160, 160, 12) + line(108, 168, 108, 190, 8) +
+        rect(0, FLOOR - 2, 320, 6, 3, 'fl') +
+        line(130, 98, 166, 86, 12) + rect(160, 92, 10, 100, 4, 'bd')
+    ),
+    a: { hip: [120, 144], t: -90, arms: [{ a: [-20, -104] }], legs: [{ foot: [166, 190], s: -1 }] },
+    b: { hip: [120, 144], t: -90, arms: [{ a: [-20, 14] }], legs: [{ foot: [166, 190], s: -1 }] },
+  };
+
+  /* Front-view animations (drawn by hand, animated with SMIL). They are used where a side view
+     could not show the movement (legs moving apart). */
+  const FRONT_HEAD = (cx, cy) => `<g transform="translate(${cx},${cy})">
+      <path d="M-15,-2 C-19,-24 19,-24 15,-2 C8,-10 -8,-10 -15,-2 Z" class="hair-fill"/>
+      <circle r="13" class="skin"/>
+      <path d="M-14,-3 C-16,-19 16,-19 14,-3 C7,-11 -7,-11 -14,-3 Z" class="hair-fill"/>
+      <path d="M9,-12 l9,-6 l1,12 z M9,-12 l2,-12 l7,8 z" class="bow"/>
+      <circle cx="-4.6" cy="1" r="1.8" class="eye"/><circle cx="4.6" cy="1" r="1.8" class="eye"/>
+      <circle cx="-8.5" cy="6" r="3" class="blush"/><circle cx="8.5" cy="6" r="3" class="blush"/>
+      <path d="M-3,6 q3,3.4 6,0" class="smile" fill="none"/></g>`;
+  const SMIL = (dur, deg, cx, cy) => `<animateTransform attributeName="transform" type="rotate" dur="${dur}s" repeatCount="indefinite"
+      values="0 ${cx} ${cy};0 ${cx} ${cy};${deg} ${cx} ${cy};${deg} ${cx} ${cy};0 ${cx} ${cy}" keyTimes="0;.12;.5;.62;1"
+      calcMode="spline" keySplines="0 0 1 1;.45 0 .55 1;0 0 1 1;.45 0 .55 1"/>`;
+  const frontSvg = (inner) => `<svg viewBox="0 -40 320 244" class="figure" role="img" aria-hidden="true">
+      <g class="bgdeco"><circle cx="60" cy="20" r="3" class="spark"/><circle cx="280" cy="0" r="4" class="spark"/><circle cx="24" cy="120" r="2.5" class="spark"/></g>${inner}</svg>`;
+
+  ANIMS.hipabd = {
+    custom: () => frontSvg(`
+      <g class="pr">
+        <rect x="0" y="195" width="320" height="6" rx="3" class="fl"/>
+        <rect x="140" y="14" width="40" height="130" rx="16"/>
+        <rect x="104" y="140" width="112" height="12" rx="6" class="bd"/>
+        <rect x="100" y="150" width="10" height="46" rx="4"/><rect x="210" y="150" width="10" height="46" rx="4"/>
+      </g>
+      <polyline points="150,48 136,80 130,112" class="limb far"/><polyline points="170,48 184,80 190,112" class="limb far"/>
+      <line x1="160" y1="40" x2="160" y2="116" class="torso"/>
+      <g>${SMIL(3.4, 30, 150, 116)}
+        <polyline points="150,116 142,140 142,186" class="limb"/><line x1="142" y1="186" x2="130" y2="186" class="shoe"/>
+        <rect x="124" y="122" width="13" height="36" rx="6" class="plate"/>
+      </g>
+      <g>${SMIL(3.4, -30, 170, 116)}
+        <polyline points="170,116 178,140 178,186" class="limb"/><line x1="178" y1="186" x2="190" y2="186" class="shoe"/>
+        <rect x="183" y="122" width="13" height="36" rx="6" class="plate"/>
+      </g>
+      ${FRONT_HEAD(160, 20)}
+      <circle cx="130" cy="112" r="6" class="grip"/><circle cx="190" cy="112" r="6" class="grip"/>`),
+  };
+  ANIMS.sidelift = {
+    custom: () => frontSvg(`
+      <g class="pr">
+        <rect x="0" y="195" width="320" height="6" rx="3" class="fl"/>
+        <rect x="92" y="30" width="10" height="166" rx="4"/><rect x="80" y="188" width="34" height="10" rx="5" class="bd"/>
+      </g>
+      <polyline points="150,48 126,70 102,84" class="limb"/>
+      <polyline points="170,48 190,74 178,104" class="limb far"/>
+      <line x1="160" y1="40" x2="160" y2="104" class="torso"/>
+      <polyline points="150,104 148,146 148,188" class="limb"/><line x1="148" y1="188" x2="136" y2="188" class="shoe"/>
+      <g>${SMIL(3.2, -34, 170, 104)}
+        <polyline points="170,104 172,146 172,188" class="limb"/><line x1="172" y1="188" x2="184" y2="188" class="shoe"/>
+      </g>
+      ${FRONT_HEAD(160, 20)}
+      <circle cx="102" cy="84" r="6" class="grip"/>`),
+  };
+
   /* ---------- rendering ---------- */
   function el(name, attrs, parent) {
     const e = document.createElementNS(NS, name);
@@ -330,6 +430,10 @@
 
   function mount(container, animId) {
     const def = ANIMS[animId] || ANIMS.squat;
+    if (def.custom) {
+      container.innerHTML = def.custom();
+      return { pause() {}, play() {}, showEnd() {}, showStart() {} };
+    }
     const fig = build(def);
     container.innerHTML = '';
     container.appendChild(fig.svg);
@@ -347,6 +451,7 @@
 
   function still(container, animId, which) {
     const def = ANIMS[animId] || ANIMS.squat;
+    if (def.custom) { container.innerHTML = def.custom(); return; }
     const fig = build(def);
     container.innerHTML = '';
     container.appendChild(fig.svg);

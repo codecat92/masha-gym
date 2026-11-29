@@ -10,7 +10,7 @@
 
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   const XP_SET = 10, XP_SESSION = 50;
-  const LEVELS = [0, 80, 200, 350, 520];
+  const LEVELS = [0, 80, 200, 350, 520, 700, 900, 1150, 1450, 1800, 2200];
 
   let content = null;
   let state = { sessions: {}, weighIns: [], startWeight: null, updated: 0 };
@@ -27,7 +27,7 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   };
   const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
-  const fmtKg = (n) => (Math.round(n * 10) / 10).toString().replace('.', getLang() === 'uk' ? ',' : '.');
+  const fmtKg = (n) => (Math.round(n * 100) / 100).toString().replace('.', getLang() === 'uk' ? ',' : '.');
   const getEx = (id) => content.exercises.find((e) => e.id === id);
   const sessions = () => content.program.sessions;
   const sess = (id) => (state.sessions[id] = state.sessions[id] || { checks: {}, kg: {}, alt: {} });
@@ -50,6 +50,61 @@
   const countChecks = (id) => Object.keys(sess(id).checks).filter((k) => sess(id).checks[k]).length;
   const totalSets = (s) => s.items.reduce((a, it) => a + (+it.sets || 0), 0);
 
+  /* ---------- phases ---------- */
+  const phaseOf = (s) => +s.phase || 1;
+  const phaseInfo = (n) => ((content.program.phases || []).find((p) => +p.id === +n)) || null;
+  const phaseSessions = (n) => sessions().filter((s) => phaseOf(s) === +n);
+  const isDone = (s) => !!(state.sessions[s.id] && state.sessions[s.id].done);
+  const phaseDone = (n) => { const a = phaseSessions(n); return a.length > 0 && a.every(isDone); };
+  const phaseNums = () => [...new Set(sessions().map(phaseOf))].sort((a, b) => a - b);
+  function curPhase() {
+    const ns = nextSession();
+    if (ns) return phaseOf(ns);
+    const all = phaseNums();
+    return all.length ? all[all.length - 1] : 1;
+  }
+
+  /* ---------- weights: history, last time, records ---------- */
+  const effEx = (sid, idx) => {
+    const sd = sessions().find((x) => x.id === sid);
+    const st = state.sessions[sid];
+    return (st && st.alt && st.alt[idx]) || (sd && sd.items[idx] && sd.items[idx].ex);
+  };
+  // chronological list of {sid, n, kg} for one exercise (trainer history first, then what Masha typed)
+  function kgLog(exId) {
+    const out = [];
+    sessions().forEach((sd, n) => {
+      const h = content.history && content.history[sd.id];
+      let kg = h && h[exId] != null ? num(h[exId]) : null;
+      if (kg == null) {
+        const st = state.sessions[sd.id];
+        if (st && st.kg) {
+          sd.items.forEach((it, i) => {
+            if (kg == null && st.kg[i] && effEx(sd.id, i) === exId) kg = num(st.kg[i]);
+          });
+        }
+      }
+      if (kg != null && kg > 0) out.push({ sid: sd.id, n: n + 1, kg });
+    });
+    return out;
+  }
+  const bestOther = (exId, sid) => kgLog(exId).filter((e) => e.sid !== sid).reduce((m, e) => Math.max(m, e.kg), 0);
+  function lastBefore(exId, sid) {
+    const idx = sessions().findIndex((x) => x.id === sid);
+    const prev = kgLog(exId).filter((e) => e.n - 1 < idx);
+    return prev.length ? prev[prev.length - 1].kg : null;
+  }
+  function recordCount() {
+    let c = 0;
+    const ids = new Set();
+    sessions().forEach((sd) => sd.items.forEach((it, i) => { ids.add(effEx(sd.id, i)); ids.add(it.ex); }));
+    ids.forEach((id) => {
+      let best = 0;
+      kgLog(id).forEach((e) => { if (best > 0 && e.kg > best) c++; best = Math.max(best, e.kg); });
+    });
+    return c;
+  }
+
   function totals() {
     let xp = 0, sets = 0, done = 0, perfect = false;
     sessions().forEach((s) => {
@@ -59,7 +114,9 @@
       sets += c; xp += c * XP_SET;
       if (st.done) { done++; xp += XP_SESSION; if (c >= totalSets(s)) perfect = true; }
     });
-    return { xp, sets, done, perfect, all: done >= sessions().length && sessions().length > 0 };
+    const phasesDone = phaseNums().filter(phaseDone).length;
+    const p2done = sessions().some((x) => phaseOf(x) >= 2 && isDone(x));
+    return { xp, sets, done, perfect, phasesDone, p2done, all: phasesDone > 0 };
   }
   function levelInfo(xp) {
     let lv = 0;
@@ -75,6 +132,9 @@
       { k: 'sets', e: '⭐', on: T.sets >= 20 },
       { k: 'perfect', e: '💎', on: T.perfect },
       { k: 'weigh', e: '📈', on: state.weighIns.length > 0 },
+      { k: 'pr', e: '🏅', on: recordCount() > 0 },
+      { k: 'sets100', e: '💯', on: T.sets >= 100 },
+      { k: 'phase2', e: '🚀', on: T.p2done },
       { k: 'all', e: '👑', on: T.all },
     ];
   }
@@ -134,7 +194,8 @@
 
   /* ---------- views ---------- */
   function stampRow() {
-    return '<div class="stamps">' + sessions().map((s, i) => {
+    const cp = curPhase();
+    return '<div class="stamps">' + phaseSessions(cp).map((s, i) => {
       const d = state.sessions[s.id] && state.sessions[s.id].done;
       return `<a href="#/session/${esc(s.id)}" class="stamp${d ? ' on' : ''}" aria-label="${esc(L(s.title))}">${HEART}<span>${i + 1}</span></a>`;
     }).join('') + '</div>';
@@ -146,6 +207,9 @@
     let chip = '';
     if (days > 0) chip = `<p class="chip chip-hot">${t('starts_on', { date: fmtDate(p.startDate) })} · ${t('days_left', { n: days })}</p>`;
     else if (days === 0 && T.done === 0 && !T.sets) chip = `<p class="chip chip-hot">${t('start_today')}</p>`;
+    const cp = curPhase(), cpi = phaseInfo(cp), cps = phaseSessions(cp);
+    const cpDone = cps.filter(isDone).length;
+    const welcomeTxt = (cpi && cpi.welcome && L(cpi.welcome)) || L(content.welcome);
     const nextCard = ns
       ? (() => {
           const started = countChecks(ns.id) > 0;
@@ -164,14 +228,15 @@
         <div class="hero-txt">
           <h1>${t('hello', { name: esc(p.name) })}</h1>
           ${chip}
-          <p class="welcome">${esc(L(content.welcome))}</p>
+          <p class="welcome">${esc(welcomeTxt)}</p>
         </div>
         <div class="bubble"><div id="hero-fig" class="fig-box" data-anim="squat"></div></div>
       </section>
       <section class="card">
-        <h2>${t('your_plan')}</h2>
+        <h2>${cpi ? esc(L(cpi.title)) : t('your_plan')}</h2>
         ${stampRow()}
-        <p class="muted center">${t('workouts_done', { done: T.done, total: sessions().length })}</p>
+        <p class="muted center">${t('workouts_done', { done: cpDone, total: cps.length })}</p>
+        ${!ns ? `<p class="muted center small">${t('phase_all_done')}</p>` : ''}
       </section>
       ${nextCard}
       <section class="card">
@@ -197,9 +262,13 @@
   }
 
   function viewPlan() {
-    const weeks = {};
-    sessions().forEach((s) => (weeks[s.week] = weeks[s.week] || []).push(s));
-    return `<h1 class="page-t">${esc(L(content.program.title))}</h1>` + Object.keys(weeks).map((w) => `
+    const multi = phaseNums().length > 1;
+    return `<h1 class="page-t">${esc(multi ? t('nav_plan') : L(content.program.title))}</h1>` + phaseNums().map((pn) => {
+      const info = phaseInfo(pn);
+      const weeks = {};
+      phaseSessions(pn).forEach((s) => (weeks[s.week] = weeks[s.week] || []).push(s));
+      const head = multi || info ? `<h2 class="ph${phaseDone(pn) ? ' ph-done' : ''}">${info ? esc(L(info.title)) : t('phase_n', { n: pn })}${phaseDone(pn) ? ' ✓' : ''}</h2>` : '';
+      return head + Object.keys(weeks).map((w) => `
       <h2 class="wk">${t('week_n', { n: w })}</h2>
       ${weeks[w].map((s) => {
         const st = state.sessions[s.id], d = st && st.done, c = countChecks(s.id);
@@ -211,6 +280,7 @@
           ${d ? `<span class="chip chip-ok">${t('done_badge')}</span>` : '<span class="chev">›</span>'}
         </a>`;
       }).join('')}`).join('');
+    }).join('');
   }
 
   function askLink(ex) {
@@ -237,6 +307,10 @@
     const note = L(item.note);
     const kg = st.kg[idx] || '';
     const isWarm = item.unit === 'min';
+    const exKey = ex.id;
+    const lastKg = isWarm ? null : lastBefore(exKey, s.id);
+    const bestKg = isWarm ? 0 : bestOther(exKey, s.id);
+    const kgHint = lastKg ? `<p class="kghint"><span class="chip chip-lilac">${t('last_kg', { kg: fmtKg(lastKg) })}</span>${bestKg > lastKg ? `<span class="chip">${t('best_kg', { kg: fmtKg(bestKg) })}</span>` : ''}<small>${t('beat_it')}</small></p>` : '';
     return `<details class="ex card${doneN === sets ? ' complete' : ''}" data-idx="${idx}" ${open ? 'open' : ''}>
       <summary>
         <span class="ex-n">${doneN === sets ? HEART : idx + 1}</span>
@@ -270,7 +344,7 @@
             return `<button class="setbtn${on ? ' on' : ''}" data-action="set" data-s="${esc(s.id)}" data-i="${idx}" data-j="${j}" data-rest="${item.rest || 0}" aria-pressed="${on}">${HEART}<span>${sets === 1 ? setsLabel(item) : t('set_n', { n: j + 1 })}</span></button>`;
           }).join('')}
         </div>
-        ${isWarm ? '' : `<label class="kg"><span>${t('weight_ph')}</span><input inputmode="decimal" data-action="kg" data-s="${esc(s.id)}" data-i="${idx}" value="${esc(kg)}" placeholder="—"></label>`}
+        ${isWarm ? '' : `${kgHint}<label class="kg"><span>${t('weight_ph')}</span><input inputmode="decimal" data-action="kg" data-s="${esc(s.id)}" data-i="${idx}" data-ex="${esc(exKey)}" value="${esc(kg)}" placeholder="${lastKg ? esc(fmtKg(lastKg)) : '—'}"></label>`}
       </div>
     </details>`;
   }
@@ -287,7 +361,7 @@
       <a href="#/plan" class="back">‹ ${t('nav_plan')}</a>
       <h1 class="page-t">${esc(L(s.title))}</h1>
       <p class="muted">${esc(L(s.focus))}</p>
-      <p class="meta"><span class="chip">${t('week_n', { n: s.week })}</span><span class="chip">${t('approx_time', { n: estMinutes(s) })}</span></p>
+      <p class="meta"><span class="chip">${t('week_n', { n: s.week })}</span><span class="chip">${t('approx_time', { n: estMinutes(s) })}</span>${phaseInfo(phaseOf(s)) ? `<span class="chip chip-lilac">${t('phase_n', { n: phaseOf(s) })}</span>` : ''}</p>
       <div class="sbar card"><div class="bar"><i id="sbar" style="width:${tot ? (c / tot) * 100 : 0}%"></i></div><small id="stext">${t('sets_done', { done: c, total: tot })} · ${t('finish_hint')}</small></div>
       <div id="exs">${s.items.map((it, i) => exCard(s, it, i, st.done ? false : i === firstOpen)).join('')}</div>
       <p class="safety">🩷 ${t('safety')}</p>
@@ -329,10 +403,28 @@
         <h2>${t('badges')}</h2>
         <div class="badges">${badgeList().map((b) => `<div class="badge${b.on ? ' on' : ''}"><div class="b-ic">${b.on ? b.e : '🔒'}</div><strong>${t('badge_' + b.k)}</strong><small>${t('badge_' + b.k + '_d')}</small></div>`).join('')}</div>
       </section>
+      ${journey()}
       <section class="card">
         <h2>${t('history')}</h2>
         ${hist.length ? hist.map((s) => `<p class="hist"><span>${HEART}</span>${esc(L(s.title))}<small>${state.sessions[s.id].doneAt ? fmtDate(state.sessions[s.id].doneAt.slice(0, 10)) : ''}</small></p>`).join('') : `<p class="muted">${t('no_history')}</p>`}
       </section>`;
+  }
+
+  function journey() {
+    const seen = [];
+    sessions().forEach((sd) => sd.items.forEach((it, i) => { [it.ex, effEx(sd.id, i)].forEach((id) => { if (id && !seen.includes(id)) seen.push(id); }); }));
+    const rows = seen.map((id) => ({ id, log: kgLog(id) })).filter((r) => r.log.length > 0 && r.id !== 'warmup-walk');
+    if (!rows.length) return `<section class="card"><h2>${t('journey_t')}</h2><p class="muted">${t('journey_empty')}</p></section>`;
+    return `<section class="card journey"><h2>${t('journey_t')}</h2><p class="muted small">${t('journey_note')}</p>` + rows.map((r) => {
+      const ex = getEx(r.id), max = Math.max(...r.log.map((e) => e.kg));
+      let best = 0;
+      const bars = r.log.map((e, i) => {
+        const isPr = best > 0 && e.kg > best; best = Math.max(best, e.kg);
+        const last = i === r.log.length - 1;
+        return `<div class="jb${last ? ' last' : ''}"><span class="jv">${isPr ? '🏅' : ''}${fmtKg(e.kg)}</span><i style="height:${Math.max(8, Math.round((e.kg / max) * 56))}px"></i><span class="jw">${t('workouts_short', { n: e.n })}</span></div>`;
+      }).join('');
+      return `<div class="jrow"><strong>${esc(ex ? L(ex.name) : r.id)}</strong><div class="jbars">${bars}</div></div>`;
+    }).join('') + '</section>';
   }
 
   function chart(ws) {
@@ -401,17 +493,99 @@
     }, 1000);
   }
 
+  /* ---------- feedback effects (banners, floating XP, levels, badges, records) ---------- */
+  const LS_BADGES = 'mg_badges_seen', LS_LEVEL = 'mg_max_level';
+  const NEW_BADGES = ['pr', 'sets100', 'phase2']; // added in Phase 2: announced on first open
+  const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const banners = [];
+  let bannerBusy = false;
+  function banner(b) { banners.push(b); if (!bannerBusy) nextBanner(); }
+  function nextBanner() {
+    const b = banners.shift();
+    if (!b) { bannerBusy = false; return; }
+    bannerBusy = true;
+    let el = document.getElementById('banner');
+    if (!el) { el = document.createElement('div'); el.id = 'banner'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.className = 'banner ' + (b.kind || '');
+    el.innerHTML = `<span class="bn-ic">${b.icon}</span><span class="bn-tx"><b>${esc(b.title)}</b>${b.msg ? `<small>${esc(b.msg)}</small>` : ''}</span>`;
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (b.burst) window.Confetti.burst({ mini: b.burst === 'mini', big: b.burst === 'big' });
+    setTimeout(() => { el.classList.remove('show'); setTimeout(nextBanner, 280); }, b.ms || 2500);
+  }
+  function floatText(fromEl, text) {
+    const r = fromEl.getBoundingClientRect();
+    const f = document.createElement('div');
+    f.className = 'floatxp'; f.textContent = text;
+    f.style.left = r.left + r.width / 2 + 'px'; f.style.top = r.top + 'px';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1100);
+  }
+  // Level-ups and new badges, detected by comparing with what was already shown on this device.
+  function collectEvents() {
+    const ev = { lvlUp: null, badges: [] };
+    const lv = levelInfo(totals().xp).lv;
+    const max = lsGet(LS_LEVEL);
+    if (max != null && lv > max) ev.lvlUp = { n: lv + 1, name: t('levels')[lv] };
+    if (max == null || lv > max) lsSet(LS_LEVEL, lv);
+    const seen = lsGet(LS_BADGES) || [];
+    badgeList().forEach((b) => { if (b.on && !seen.includes(b.k)) { ev.badges.push(b); seen.push(b.k); } });
+    lsSet(LS_BADGES, seen);
+    return ev;
+  }
+  function showEvents(ev) {
+    if (ev.lvlUp) banner({ icon: '⭐', title: t('level_up_t'), msg: t('level_up_m', ev.lvlUp), kind: 'lvl', burst: 'big', ms: 3200 });
+    ev.badges.forEach((b) => banner({ icon: b.e, title: t('badge_new'), msg: t('badge_' + b.k), kind: 'badge', burst: 'mini', ms: 2800 }));
+  }
+  function initFeedback() {
+    // first run of this version: do not shout about what Masha already earned, except the new badges
+    if (lsGet(LS_LEVEL) == null) lsSet(LS_LEVEL, levelInfo(totals().xp).lv);
+    if (lsGet(LS_BADGES) == null) lsSet(LS_BADGES, badgeList().filter((b) => b.on && !NEW_BADGES.includes(b.k)).map((b) => b.k));
+    showEvents(collectEvents());
+  }
+  function sessionRecords(sd) {
+    const st = sess(sd.id), out = [];
+    sd.items.forEach((it, i) => {
+      const kg = num(st.kg[i] || '');
+      if (!kg) return;
+      const id = effEx(sd.id, i), old = bestOther(id, sd.id);
+      if (old > 0 && kg > old) { const ex = getEx(id); out.push({ name: ex ? L(ex.name) : id, kg, old }); }
+    });
+    return out;
+  }
+  function sessionVolume(sd) {
+    const st = sess(sd.id);
+    let v = 0;
+    sd.items.forEach((it, i) => {
+      const kg = num(st.kg[i] || ''), reps = parseFloat(it.reps);
+      if (kg && it.unit === 'reps' && reps) v += kg * reps * (+it.sets || 1);
+    });
+    return Math.round(v);
+  }
+
   /* ---------- celebration ---------- */
-  function celebrate(s, xpGain, all) {
+  function celebrate(s, xpGain, all, x) {
+    x = x || {};
     const msgs = t('celebrate_m');
     const msg = Array.isArray(msgs) ? msgs[Math.floor(Math.random() * msgs.length)] : msgs;
     const ns = nextSession();
+    const pn = phaseOf(s);
+    const stats = [];
+    if (x.sets) stats.push(`<span class="chip">${t('sets_done', { done: x.sets[0], total: x.sets[1] })}</span>`);
+    if (x.volume) stats.push(`<span class="chip chip-lilac">${t('volume_m', { n: x.volume })}</span>`);
+    const recs = (x.records || []).map((r) => `<li>🏅 ${esc(t('new_record_m', { name: r.name, kg: fmtKg(r.kg), old: fmtKg(r.old) }))}</li>`).join('');
+    const extra = (x.lvlUp ? `<p class="lvlup">⭐ ${t('level_up_t')} ${esc(t('level_up_m', x.lvlUp))}</p>` : '')
+      + (recs ? `<ul class="recs">${recs}</ul>` : '')
+      + ((x.badges || []).length ? `<p class="nb">${x.badges.map((b) => `<span title="${esc(t('badge_' + b.k))}">${b.e} ${esc(t('badge_' + b.k))}</span>`).join('')}</p>` : '');
     $overlay.hidden = false;
     $overlay.innerHTML = `<div class="modal ${all ? 'grand' : ''}" role="dialog" aria-modal="true">
       <div class="trophy">${all ? '👑' : '🏆'}</div>
-      <h2>${all ? t('program_t') : t('celebrate_t')}</h2>
-      <p>${all ? t('program_m') : esc(msg)}</p>
+      <h2>${all ? t('phase_done_t', { n: pn }) : t('celebrate_t')}</h2>
+      <p>${all ? t('phase_done_m') : esc(msg)}</p>
+      ${stats.length ? `<p class="mstats">${stats.join('')}</p>` : ''}
       <p class="xpgain">${t('xp_earned', { n: xpGain })}</p>
+      ${extra}
       <div class="m-btns">
         ${ns ? `<a class="btn" href="#/session/${esc(ns.id)}" data-action="close-modal">${t('next_btn')}</a>` : ''}
         <a class="btn ghost" href="#/" data-action="close-modal">${t('home_btn')}</a>
@@ -422,6 +596,7 @@
   }
 
   /* ---------- events ---------- */
+  const prShown = {};
   document.addEventListener('click', (e) => {
     const lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.dataset.lang); renderChrome(); const open = [...document.querySelectorAll('details[open]')].map((d) => d.dataset.idx); route(); open.forEach((i) => { const d = document.querySelector(`details[data-idx="${i}"]`); if (d) d.open = true; }); return; }
@@ -434,9 +609,23 @@
       a.classList.toggle('on', !!s.checks[key]);
       a.setAttribute('aria-pressed', !!s.checks[key]);
       save();
-      if (s.checks[key]) { a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); startRest(+a.dataset.rest); }
       const sd = sessions().find((x) => x.id === a.dataset.s);
       const c = countChecks(sd.id), tot = totalSets(sd);
+      if (s.checks[key]) {
+        a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); startRest(c >= tot ? 0 : +a.dataset.rest);
+        floatText(a, '+' + XP_SET + ' XP');
+        const it0 = sd.items[+a.dataset.i];
+        let n0 = 0; for (let j = 0; j < it0.sets; j++) if (s.checks[a.dataset.i + ':' + j]) n0++;
+        const ev = collectEvents();
+        showEvents(ev);
+        const left = tot - c;
+        if (left === 1) banner({ icon: '🏁', title: t('last_set'), kind: 'mini', ms: 1900 });
+        else if (tot >= 6 && c === Math.ceil(tot / 2)) banner({ icon: '🔥', title: t('halfway'), kind: 'mini', ms: 1900 });
+        else if (n0 === +it0.sets && !ev.lvlUp && !ev.badges.length) {
+          const mm = t('move_done');
+          banner({ icon: '💖', title: Array.isArray(mm) ? mm[Math.floor(Math.random() * mm.length)] : mm, kind: 'mini', burst: 'mini', ms: 1700 });
+        }
+      }
       const sb = document.getElementById('sbar'), stx = document.getElementById('stext');
       if (sb) sb.style.width = (tot ? (c / tot) * 100 : 0) + '%';
       if (stx) stx.textContent = t('sets_done', { done: c, total: tot }) + ' · ' + t('finish_hint');
@@ -459,10 +648,14 @@
       const sd = sessions().find((x) => x.id === a.dataset.s), st = sess(sd.id);
       const c = countChecks(sd.id);
       const already = st.done;
+      const phaseWasDone = phaseDone(phaseOf(sd));
       st.done = true; st.doneAt = st.doneAt || new Date().toISOString();
       save();
       const gain = already ? 0 : c * XP_SET + XP_SESSION;
-      celebrate(sd, already ? c * XP_SET : gain, totals().all && !already);
+      const ev = collectEvents();
+      celebrate(sd, already ? c * XP_SET : gain, !already && !phaseWasDone && phaseDone(phaseOf(sd)), {
+        sets: [c, totalSets(sd)], volume: sessionVolume(sd), records: sessionRecords(sd), lvlUp: ev.lvlUp, badges: ev.badges,
+      });
     } else if (act === 'play-video') {
       const box = a.parentElement;
       box.innerHTML = `<iframe src="${esc(a.dataset.src)}" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
@@ -488,22 +681,35 @@
   });
   document.addEventListener('change', (e) => {
     const a = e.target.closest('[data-action="kg"]');
-    if (a) { sess(a.dataset.s).kg[a.dataset.i] = a.value; save(); }
+    if (a) {
+      sess(a.dataset.s).kg[a.dataset.i] = a.value; save();
+      const v = num(a.value), exId = effEx(a.dataset.s, +a.dataset.i), old = bestOther(exId, a.dataset.s);
+      const k = a.dataset.s + ':' + a.dataset.i;
+      if (v && old > 0 && v > old && prShown[k] !== v) {
+        prShown[k] = v;
+        const ex = getEx(exId);
+        banner({ icon: '🏅', title: t('new_record_t'), msg: t('new_record_m', { name: ex ? L(ex.name) : exId, kg: fmtKg(v), old: fmtKg(old) }), kind: 'record', burst: 'big', ms: 3400 });
+      }
+      showEvents(collectEvents());
+    }
   });
   $overlay.addEventListener('click', (e) => { if (e.target === $overlay) { $overlay.hidden = true; $overlay.innerHTML = ''; } });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { clearInterval(restTimer); $rest.hidden = true; route(); });
 
   /* ---------- boot ---------- */
+  async function fetchJSON(url) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.exercises && j.program ? j : null;
+    } catch (e) { return null; }
+  }
+  // What the admin saved (database) + anything new shipped in data/content.json by a git push.
   async function loadContent() {
-    for (const url of ['api/content', 'data/content.json']) {
-      try {
-        const r = await fetch(url, { cache: 'no-store' });
-        if (!r.ok) continue;
-        const j = await r.json();
-        if (j && j.exercises && j.program) return j;
-      } catch (e) {}
-    }
-    return null;
+    const [saved, base] = await Promise.all([fetchJSON('api/content'), fetchJSON('data/content.json')]);
+    if (saved && base) return window.MG_MERGE.merge(saved, base);
+    return saved || base;
   }
   (async function boot() {
     renderChrome();
@@ -514,6 +720,6 @@
     document.title = content.profile.name + ' Fit 💖';
     renderChrome();
     route();
-    pullRemote().then((changed) => { if (changed) route(); });
+    pullRemote().then((changed) => { if (changed) route(); initFeedback(); });
   })();
 })();

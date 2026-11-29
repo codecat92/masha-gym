@@ -732,6 +732,300 @@
       },
       "video": "",
       "alternatives": []
+    },
+    {
+      "id": "hip-abduction",
+      "anim": "hipabd",
+      "name": {
+        "en": "Hip abduction (machine)",
+        "uk": "Відведення стегон (тренажер)"
+      },
+      "muscles": {
+        "en": "Outer thighs, outer glutes",
+        "uk": "Зовнішня поверхня стегон, сідниці"
+      },
+      "equipment": {
+        "en": "Hip abduction machine (Technogym)",
+        "uk": "Тренажер для відведення стегон (Technogym)"
+      },
+      "steps": {
+        "en": [
+          "Sit down with your back flat against the pad and your feet on the foot plates.",
+          "Put the outer sides of your knees against the pads. Set the start position so your knees begin close together.",
+          "Breathe out and slowly push your knees apart, as wide as feels comfortable.",
+          "Pause for one second, then slowly bring your knees back together. Do not let the weights drop."
+        ],
+        "uk": [
+          "Сядь так, щоб спина щільно торкалася спинки, а стопи стояли на підніжках.",
+          "Притисни зовнішні сторони колін до подушок. Налаштуй стартове положення так, щоб коліна починали зведеними.",
+          "На видиху повільно розведи коліна в сторони, наскільки комфортно.",
+          "Затримайся на секунду, потім повільно зведи коліна назад. Не кидай вагу."
+        ]
+      },
+      "benefits": {
+        "en": "Strengthens the outer hips and glutes. These muscles keep your knees and pelvis stable when you walk, squat and climb stairs, and they shape the hips.",
+        "uk": "Зміцнює зовнішню частину стегон і сідниці. Ці м’язи стабілізують коліна й таз під час ходьби, присідань і підйому сходами, а ще формують контур стегон."
+      },
+      "tips": {
+        "en": [
+          "Keep your back on the pad. Do not lean forward.",
+          "Slow and smooth. No swinging.",
+          "Light weight and more reps is perfect here."
+        ],
+        "uk": [
+          "Тримай спину на спинці. Не нахиляйся вперед.",
+          "Повільно й плавно. Без ривків.",
+          "Тут ідеально працює мала вага й більше повторень."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "side-leg-raise"
+      ]
+    },
+    {
+      "id": "side-leg-raise",
+      "anim": "sidelift",
+      "name": {
+        "en": "Standing side leg raise",
+        "uk": "Підйом ноги вбік стоячи"
+      },
+      "muscles": {
+        "en": "Outer thighs, outer glutes",
+        "uk": "Зовнішня поверхня стегон, сідниці"
+      },
+      "equipment": {
+        "en": "Nothing (hold a rack or machine for balance)",
+        "uk": "Нічого (тримайся за стійку чи тренажер для рівноваги)"
+      },
+      "steps": {
+        "en": [
+          "Stand tall next to a rack or machine and hold it lightly for balance.",
+          "Keep your toes pointing forward and your body upright.",
+          "Breathe out and lift one leg out to the side, not too high. Do not lean.",
+          "Lower slowly. Do all the reps, then switch legs."
+        ],
+        "uk": [
+          "Стань рівно біля стійки чи тренажера й легко тримайся для рівноваги.",
+          "Носки дивляться вперед, корпус прямий.",
+          "На видиху підніми одну ногу вбік, не надто високо. Не нахиляйся.",
+          "Повільно опусти. Зроби всі повторення, потім змінити ногу."
+        ]
+      },
+      "benefits": {
+        "en": "Same muscles as the hip abduction machine. A good choice when the machine is busy or missing.",
+        "uk": "Ті самі м’язи, що й на тренажері для відведення стегон. Гарний вибір, коли тренажер зайнятий або його немає."
+      },
+      "tips": {
+        "en": [
+          "Do the same number of reps on both sides.",
+          "If you wobble, hold on with more of your hand."
+        ],
+        "uk": [
+          "Роби однакову кількість повторень на обидві сторони.",
+          "Якщо хитає, тримайся міцніше."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "hip-abduction"
+      ]
+    },
+    {
+      "id": "biceps-curl-machine",
+      "anim": "curl-m",
+      "name": {
+        "en": "Biceps curl (machine)",
+        "uk": "Згинання рук на біцепс (тренажер)"
+      },
+      "muscles": {
+        "en": "Front of the upper arms (biceps)",
+        "uk": "Передня поверхня плеча (біцепс)"
+      },
+      "equipment": {
+        "en": "Arm curl machine (Technogym)",
+        "uk": "Тренажер для згинання рук (Technogym)"
+      },
+      "steps": {
+        "en": [
+          "Adjust the seat so your upper arms rest on the pad and your elbows line up with the machine’s pivot.",
+          "Hold the handles with your palms facing up.",
+          "Breathe out and curl the handles toward your shoulders.",
+          "Squeeze for one second, then lower slowly (count to three). Keep your elbows on the pad."
+        ],
+        "uk": [
+          "Налаштуй сидіння так, щоб плечі лежали на подушці, а лікті були на одній лінії з віссю тренажера.",
+          "Візьми рукояті долонями вгору.",
+          "На видиху зігни руки до плечей.",
+          "Затримайся на секунду, потім повільно опусти (на рахунок три). Лікті не відривай від подушки."
+        ]
+      },
+      "benefits": {
+        "en": "Builds strong arms for carrying bags and everyday life. The machine guides the movement, so it is easy to feel the muscle.",
+        "uk": "Зміцнює руки для повсякденних справ, як-от нести сумки. Тренажер задає траєкторію, тож легко відчути м’яз."
+      },
+      "tips": {
+        "en": [
+          "Do not swing your body.",
+          "Do not lock your elbows hard at the bottom.",
+          "Start very light. Arms get tired fast."
+        ],
+        "uk": [
+          "Не розгойдуй корпус.",
+          "Не розгинай лікті різко до упору внизу.",
+          "Починай з дуже малої ваги. Руки втомлюються швидко."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "db-curl"
+      ]
+    },
+    {
+      "id": "db-curl",
+      "anim": "curl",
+      "name": {
+        "en": "Dumbbell biceps curl",
+        "uk": "Згинання рук із гантелями на біцепс"
+      },
+      "muscles": {
+        "en": "Front of the upper arms (biceps)",
+        "uk": "Передня поверхня плеча (біцепс)"
+      },
+      "equipment": {
+        "en": "Light dumbbells",
+        "uk": "Легкі гантелі"
+      },
+      "steps": {
+        "en": [
+          "Stand tall with a dumbbell in each hand, arms down, palms facing forward.",
+          "Keep your elbows close to your sides.",
+          "Breathe out and curl the dumbbells up toward your shoulders.",
+          "Pause, then lower slowly. Do not swing your body."
+        ],
+        "uk": [
+          "Стань рівно з гантеллю в кожній руці, руки опущені, долоні дивляться вперед.",
+          "Лікті притиснуті до боків.",
+          "На видиху зігни руки, піднімаючи гантелі до плечей.",
+          "Зроби паузу, потім повільно опусти. Не розгойдуй корпус."
+        ]
+      },
+      "benefits": {
+        "en": "Same muscles as the arm curl machine. Use it when the machine is busy or missing.",
+        "uk": "Ті самі м’язи, що й на тренажері. Використовуй, коли тренажер зайнятий або його немає."
+      },
+      "tips": {
+        "en": [
+          "Start with 2 kg or less.",
+          "Keep your shoulders relaxed."
+        ],
+        "uk": [
+          "Почни з 2 кг або менше.",
+          "Плечі розслаблені."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "biceps-curl-machine"
+      ]
+    },
+    {
+      "id": "triceps-machine",
+      "anim": "tricep-m",
+      "name": {
+        "en": "Triceps extension (machine)",
+        "uk": "Розгинання рук на трицепс (тренажер)"
+      },
+      "muscles": {
+        "en": "Back of the upper arms (triceps)",
+        "uk": "Задня поверхня плеча (трицепс)"
+      },
+      "equipment": {
+        "en": "Arm extension machine (Technogym)",
+        "uk": "Тренажер для розгинання рук (Technogym)"
+      },
+      "steps": {
+        "en": [
+          "Adjust the seat so your elbows rest on the pad and your shoulders stay relaxed.",
+          "Hold the handles. Your elbows start bent.",
+          "Breathe out and straighten your arms by pushing the handles down and forward.",
+          "Squeeze the back of your arms for a second, then return slowly until your elbows are bent about 90 degrees."
+        ],
+        "uk": [
+          "Налаштуй сидіння так, щоб лікті лежали на подушці, а плечі були розслаблені.",
+          "Візьми рукояті. Лікті на старті зігнуті.",
+          "На видиху розігни руки, штовхаючи рукояті вниз і вперед.",
+          "Стисни задню поверхню рук на секунду, потім повільно поверни до згину ліктів приблизно 90 градусів."
+        ]
+      },
+      "benefits": {
+        "en": "Strengthens the back of the arms, which helps every pushing move (chest press, shoulder press, push-ups) and gives the arms a toned look.",
+        "uk": "Зміцнює задню поверхню рук, що допомагає в усіх жимових рухах (жим від грудей, жим плечей, віджимання) і надає рукам тонус."
+      },
+      "tips": {
+        "en": [
+          "Keep your elbows still. Only your forearms move.",
+          "Do not shrug your shoulders up.",
+          "Start very light."
+        ],
+        "uk": [
+          "Лікті нерухомі. Рухаються тільки передпліччя.",
+          "Не піднімай плечі до вух.",
+          "Починай з дуже малої ваги."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "triceps-pushdown"
+      ]
+    },
+    {
+      "id": "triceps-pushdown",
+      "anim": "tricep",
+      "name": {
+        "en": "Triceps pushdown (cable)",
+        "uk": "Тяга блока вниз на трицепс"
+      },
+      "muscles": {
+        "en": "Back of the upper arms (triceps)",
+        "uk": "Задня поверхня плеча (трицепс)"
+      },
+      "equipment": {
+        "en": "Cable machine with a short bar or rope",
+        "uk": "Блочний тренажер із короткою рукояттю або канатом"
+      },
+      "steps": {
+        "en": [
+          "Stand facing the cable machine with the handle at chest height. Take a small step back.",
+          "Keep your elbows tight to your sides and bent about 90 degrees.",
+          "Breathe out and push the handle down until your arms are straight.",
+          "Return slowly. Your elbows stay in the same place the whole time."
+        ],
+        "uk": [
+          "Стань обличчям до блока, рукоять на рівні грудей. Зроби невеликий крок назад.",
+          "Лікті притиснуті до боків і зігнуті приблизно на 90 градусів.",
+          "На видиху потягни рукоять вниз, поки руки не розігнуться.",
+          "Повільно поверни. Лікті весь час залишаються на місці."
+        ]
+      },
+      "benefits": {
+        "en": "Same muscles as the triceps machine. Use it when the machine is busy or missing.",
+        "uk": "Ті самі м’язи, що й на тренажері. Використовуй, коли тренажер зайнятий або його немає."
+      },
+      "tips": {
+        "en": [
+          "Do not lean over the handle.",
+          "Light weight first."
+        ],
+        "uk": [
+          "Не нависай над рукояттю.",
+          "Спочатку мала вага."
+        ]
+      },
+      "video": "",
+      "alternatives": [
+        "triceps-machine"
+      ]
     }
   ],
   "program": {
@@ -829,7 +1123,8 @@
               "uk": ""
             }
           }
-        ]
+        ],
+        "phase": 1
       },
       {
         "id": "s2",
@@ -920,7 +1215,8 @@
               "uk": ""
             }
           }
-        ]
+        ],
+        "phase": 1
       },
       {
         "id": "s3",
@@ -1011,7 +1307,8 @@
               "uk": ""
             }
           }
-        ]
+        ],
+        "phase": 1
       },
       {
         "id": "s4",
@@ -1102,8 +1399,432 @@
               "uk": ""
             }
           }
+        ],
+        "phase": 1
+      },
+      {
+        "id": "s5",
+        "phase": 2,
+        "week": 3,
+        "title": {
+          "en": "Workout 5: Legs, chest, back",
+          "uk": "Тренування 5: Ноги, груди, спина"
+        },
+        "focus": {
+          "en": "Now with hip abduction and triceps. Your walk here was your warm-up, so make your first set lighter.",
+          "uk": "Тепер із відведенням стегон і трицепсом. Дорога до залу була розминкою, тож перший підхід роби легшим."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "New move! Start very light and learn the feeling first.",
+              "uk": "Нова вправа! Почни з дуже малої ваги й спочатку відчуй рух."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 2,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "New move! Start very light and learn the feeling first.",
+              "uk": "Нова вправа! Почни з дуже малої ваги й спочатку відчуй рух."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "20",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "phase": 2,
+        "week": 3,
+        "title": {
+          "en": "Workout 6: Squat, row, shoulders",
+          "uk": "Тренування 6: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Now with biceps. Keep your back straight on the rows and the deadlift.",
+          "uk": "Тепер із біцепсом. Тримай спину рівною в тязі та станової."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 2,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 2,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "New move! Start very light and learn the feeling first.",
+              "uk": "Нова вправа! Почни з дуже малої ваги й спочатку відчуй рух."
+            }
+          },
+          {
+            "ex": "dead-bug",
+            "sets": 2,
+            "reps": "8",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "8 on each side.",
+              "uk": "По 8 на кожну сторону."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "phase": 2,
+        "week": 4,
+        "title": {
+          "en": "Workout 7: Legs, chest, back",
+          "uk": "Тренування 7: Ноги, груди, спина"
+        },
+        "focus": {
+          "en": "Same as Workout 5. Add a little weight where it felt easy. One more set of triceps.",
+          "uk": "Те саме, що й тренування 5. Додай трохи ваги там, де було легко. Ще один підхід на трицепс."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "glute-bridge",
+            "sets": 2,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "phase": 2,
+        "week": 4,
+        "title": {
+          "en": "Workout 8: Squat, row, shoulders",
+          "uk": "Тренування 8: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Same as Workout 6, plus hip abduction. Last workout of Phase 2!",
+          "uk": "Те саме, що й тренування 6, плюс відведення стегон. Останнє тренування фази 2!"
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 3,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 75,
+            "note": {
+              "en": "Try a little more weight than last time if it felt easy.",
+              "uk": "Спробуй трохи більшу вагу, ніж минулого разу, якщо було легко."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 3,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 2,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 2,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "25",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
         ]
       }
+    ],
+    "phases": [
+      {
+        "id": 1,
+        "title": {
+          "en": "Phase 1: Learn the moves",
+          "uk": "Фаза 1: Вчимо рухи"
+        }
+      },
+      {
+        "id": 2,
+        "title": {
+          "en": "Phase 2: Get stronger",
+          "uk": "Фаза 2: Стаємо сильнішими"
+        },
+        "welcome": {
+          "en": "Phase 2 starts! You learned the moves, now we get stronger. New: biceps, triceps and the hip abduction machine. We use machines first, because they are safe and help you feel the form. No treadmill now: your walk to the gym is your warm-up. Make your first set lighter. I am with you on Telegram. 💖",
+          "uk": "Починається фаза 2! Ти вивчила рухи, тепер стаємо сильнішими. Нове: біцепс, трицепс і тренажер для відведення стегон. Спочатку тренажери, бо вони безпечні й допомагають відчути техніку. Біговану доріжку прибираємо: дорога до залу вже розминка. Перший підхід роби легшим. Я з тобою в Telegram. 💖"
+        }
+      }
     ]
+  },
+  "history": {
+    "s1": {
+      "leg-press": 5,
+      "chest-press": 2.5,
+      "lat-pulldown": 5
+    },
+    "s2": {
+      "leg-press": 5,
+      "seated-row": 2.5,
+      "shoulder-press-machine": 2.5,
+      "rdl": 3
+    },
+    "s3": {
+      "leg-press": 10,
+      "chest-press": 10,
+      "lat-pulldown": 12.5
+    },
+    "s4": {
+      "leg-press": 20,
+      "seated-row": 6.25,
+      "shoulder-press-machine": 5,
+      "rdl": 3
+    }
   }
 }
