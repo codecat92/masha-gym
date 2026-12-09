@@ -105,6 +105,33 @@
     return c;
   }
 
+  // Effective weight used on an item: what Masha typed, else the trainer's history.
+  function effKg(sid, i) {
+    const exId = effEx(sid, i);
+    const h = content.history && content.history[sid];
+    let kg = h && h[exId] != null ? num(h[exId]) : null;
+    const st = state.sessions[sid];
+    if (kg == null && st && st.kg && st.kg[i]) kg = num(st.kg[i]);
+    return kg;
+  }
+  function sessionTonnage(sd) {
+    let v = 0;
+    sd.items.forEach((it, i) => {
+      const kg = effKg(sd.id, i), reps = parseFloat(it.reps);
+      if (kg && it.unit === 'reps' && reps) v += kg * reps * (+it.sets || 1);
+    });
+    return Math.round(v);
+  }
+  function totalTonnage() {
+    let v = 0;
+    sessions().forEach((s) => { if (isDone(s)) v += sessionTonnage(s); });
+    return v;
+  }
+  const fmtBig = (n) => {
+    if (n >= 1000) return (Math.round(n / 100) / 10).toString().replace('.', getLang() === 'uk' ? ',' : '.') + 'k';
+    return String(n);
+  };
+
   function totals() {
     let xp = 0, sets = 0, done = 0, perfect = false;
     sessions().forEach((s) => {
@@ -218,48 +245,73 @@
       ? (() => {
           const started = countChecks(ns.id) > 0;
           return `<section class="card next">
-            <h2>${t('next_workout')}</h2>
+            <div class="next-top">
+              <span class="kicker">${t('next_workout')}</span>
+              <span class="next-week">${t('week_n', { n: ns.week })}</span>
+            </div>
             <h3>${esc(L(ns.title))}</h3>
-            <p class="muted">${esc(L(ns.focus))}</p>
-            <p class="meta"><span class="chip">${t('week_n', { n: ns.week })}</span><span class="chip">${t('approx_time', { n: estMinutes(ns) })}</span><span class="chip">${t('exercises_n', { n: ns.items.length })}</span></p>
-            <a class="btn" href="#/session/${esc(ns.id)}">${started ? t('btn_continue') : t('btn_start')}</a>
+            <p class="next-focus">${esc(L(ns.focus))}</p>
+            <p class="meta"><span class="chip">${t('approx_time', { n: estMinutes(ns) })}</span><span class="chip">${t('exercises_n', { n: ns.items.length })}</span></p>
+            <a class="btn big" href="#/session/${esc(ns.id)}">${started ? t('btn_continue') : t('btn_start')}</a>
           </section>`;
         })()
       : `<section class="card next done"><h2>${t('all_done')}</h2><p class="crown">👑</p></section>`;
     const sw = startWeight(), ws = allWeights(), last = ws[ws.length - 1];
+    const badges = badgeList();
+    const bOn = badges.filter((b) => b.on).length;
+    const tonnage = totalTonnage(), recs = recordCount();
     return `
       <section class="hero">
+        <div class="hero-fig"><div id="hero-fig" class="fig-box" data-anim="squat"></div></div>
         <div class="hero-txt">
+          <span class="kicker">${cpi ? esc(L(cpi.title)) : t('your_plan')}</span>
           <h1>${t('hello', { name: esc(p.name) })}</h1>
           ${chip}
           <p class="welcome">${esc(welcomeTxt)}</p>
         </div>
-        <div class="bubble"><div id="hero-fig" class="fig-box" data-anim="squat"></div></div>
       </section>
-      <section class="card">
-        <h2>${cpi ? esc(L(cpi.title)) : t('your_plan')}</h2>
-        ${stampRow()}
-        <p class="muted center">${t('workouts_done', { done: cpDone, total: cps.length })}</p>
-        ${!ns ? `<p class="muted center small">${t('phase_all_done')}</p>` : ''}
+
+      <section class="stats">
+        <div class="stat"><b>${T.done}</b><small>${t('stat_workouts')}</small></div>
+        <div class="stat"><b>${fmtBig(tonnage)}<i>${t('kg')}</i></b><small>${t('stat_lifted')}</small></div>
+        <div class="stat"><b>${recs}</b><small>${t('stat_records')}</small></div>
+        <div class="stat"><b>${lvl.lv + 1}</b><small>${t('stat_level')}</small></div>
       </section>
+
       ${nextCard}
-      <section class="card">
-        <div class="lvl-row"><strong>${t('level_n', { n: lvl.lv + 1 })} · ${esc(t('levels')[lvl.lv])}</strong><span class="xp">${t('xp_n', { n: T.xp })}</span></div>
+
+      <section class="card jour">
+        <div class="card-top">
+          <h2>${t('journey_h')}</h2>
+          <span class="tag-pill">${esc(t('levels')[lvl.lv])}</span>
+        </div>
+        <div class="lvl-row"><strong>${t('level_n', { n: lvl.lv + 1 })}</strong><span class="xp">${t('xp_n', { n: T.xp })}</span></div>
         <div class="bar"><i style="width:${lvl.pct}%"></i></div>
         <p class="muted small">${lvl.next ? t('xp_to_next', { n: lvl.next - T.xp }) : t('max_level')}</p>
+        <div class="phase-mini">
+          <div class="phase-mini-top"><span>${t('workouts_done', { done: cpDone, total: cps.length })}</span></div>
+          ${stampRow()}
+        </div>
       </section>
+
       <section class="card">
-        <h2>${t('badges')}</h2>
-        <div class="badges">${badgeList().map((b) => `<div class="badge${b.on ? ' on' : ''}"><div class="b-ic">${b.on ? b.e : '🔒'}</div><strong>${t('badge_' + b.k)}</strong><small>${t('badge_' + b.k + '_d')}</small></div>`).join('')}</div>
+        <div class="card-top">
+          <h2>${t('badges')}</h2>
+          <span class="tag-pill">${esc(t('badges_earned', { n: bOn, total: badges.length }))}</span>
+        </div>
+        <div class="badges">${badges.map((b) => `<div class="badge${b.on ? ' on' : ''}"><div class="b-ic">${b.on ? b.e : '🔒'}</div><strong>${t('badge_' + b.k)}</strong><small>${t('badge_' + b.k + '_d')}</small></div>`).join('')}</div>
       </section>
+
       <section class="card body-mini">
-        <h2>${t('body_t')}</h2>
+        <div class="card-top">
+          <h2>${t('body_t')}</h2>
+          <a class="link" href="#/progress">${t('add_w')} ›</a>
+        </div>
         <div class="trio">
           <div><small>${t('height')}</small><b>${p.heightCm} ${t('cm')}</b></div>
           <div><small>${t('start_w')}</small><b>${sw ? fmtKg(sw) + ' ' + t('kg') : '—'}</b></div>
           <div><small>${t('now_w')}</small><b>${last ? fmtKg(last.kg) + ' ' + t('kg') : '—'}</b></div>
         </div>
-        <a class="link" href="#/progress">${t('add_w')} ›</a>
       </section>
       ${p.gymUrl ? `<p class="gym center"><a href="${esc(p.gymUrl)}" target="_blank" rel="noopener">📍 ${esc(p.gymName || t('gym_t'))} · ${t('open_site')}</a></p>` : ''}
     `;
