@@ -10,7 +10,7 @@
 
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   const XP_SET = 10, XP_SESSION = 50;
-  const LEVELS = [0, 80, 200, 350, 520, 700, 900, 1150, 1450, 1800, 2200];
+  const LEVELS = [0, 80, 200, 350, 520, 700, 900, 1150, 1450, 1800, 2200, 2700, 3300, 4000, 4800, 5700];
 
   let content = null;
   let state = { sessions: {}, weighIns: [], startWeight: null, updated: 0 };
@@ -115,8 +115,9 @@
       if (st.done) { done++; xp += XP_SESSION; if (c >= totalSets(s)) perfect = true; }
     });
     const phasesDone = phaseNums().filter(phaseDone).length;
-    const p2done = sessions().some((x) => phaseOf(x) >= 2 && isDone(x));
-    return { xp, sets, done, perfect, phasesDone, p2done, all: phasesDone > 0 };
+    const p2done = sessions().some((x) => phaseOf(x) === 2 && isDone(x));
+    const p3done = sessions().some((x) => phaseOf(x) === 3 && isDone(x));
+    return { xp, sets, done, perfect, phasesDone, p2done, p3done, all: phasesDone > 0 };
   }
   function levelInfo(xp) {
     let lv = 0;
@@ -134,7 +135,10 @@
       { k: 'weigh', e: '📈', on: state.weighIns.length > 0 },
       { k: 'pr', e: '🏅', on: recordCount() > 0 },
       { k: 'sets100', e: '💯', on: T.sets >= 100 },
+      { k: 'sets200', e: '🌟', on: T.sets >= 200 },
+      { k: 'pr5', e: '🎯', on: recordCount() >= 5 },
       { k: 'phase2', e: '🚀', on: T.p2done },
+      { k: 'phase3', e: '🔥', on: T.p3done },
       { k: 'all', e: '👑', on: T.all },
     ];
   }
@@ -311,7 +315,7 @@
     const lastKg = isWarm ? null : lastBefore(exKey, s.id);
     const bestKg = isWarm ? 0 : bestOther(exKey, s.id);
     const kgHint = lastKg ? `<p class="kghint"><span class="chip chip-lilac">${t('last_kg', { kg: fmtKg(lastKg) })}</span>${bestKg > lastKg ? `<span class="chip">${t('best_kg', { kg: fmtKg(bestKg) })}</span>` : ''}<small>${t('beat_it')}</small></p>` : '';
-    return `<details class="ex card${doneN === sets ? ' complete' : ''}" data-idx="${idx}" ${open ? 'open' : ''}>
+    return `<details class="ex card${doneN === sets ? ' complete' : ''}" data-idx="${idx}" data-s="${esc(s.id)}" ${open ? 'open' : ''}>
       <summary>
         <span class="ex-n">${doneN === sets ? HEART : idx + 1}</span>
         <span class="ex-t"><strong>${esc(L(ex.name))}</strong>
@@ -456,6 +460,10 @@
     $app.innerHTML = html;
     $nav.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
     mountAnims();
+    if (page === 'session') {
+      const openDet = $app.querySelector('details.ex[open]');
+      if (openDet) setTimeout(() => lastWeightTip(openDet), 450);
+    }
     const key = page + '/' + arg;
     if (key !== routeKey) window.scrollTo(0, 0);
     routeKey = key;
@@ -495,7 +503,7 @@
 
   /* ---------- feedback effects (banners, floating XP, levels, badges, records) ---------- */
   const LS_BADGES = 'mg_badges_seen', LS_LEVEL = 'mg_max_level';
-  const NEW_BADGES = ['pr', 'sets100', 'phase2']; // added in Phase 2: announced on first open
+  const NEW_BADGES = ['pr', 'sets100', 'phase2', 'phase3', 'sets200', 'pr5'];
   const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const banners = [];
@@ -543,6 +551,28 @@
     if (lsGet(LS_LEVEL) == null) lsSet(LS_LEVEL, levelInfo(totals().xp).lv);
     if (lsGet(LS_BADGES) == null) lsSet(LS_BADGES, badgeList().filter((b) => b.on && !NEW_BADGES.includes(b.k)).map((b) => b.k));
     showEvents(collectEvents());
+  }
+  // Gentle reminder of the weight she used last time on this move, shown when she opens an exercise.
+  const tipShown = {};
+  function lastWeightTip(det) {
+    const sid = det.dataset.s, idx = det.dataset.idx;
+    const sd = sessions().find((x) => x.id === sid);
+    if (!sd || !sd.items[idx]) return;
+    const it = sd.items[idx];
+    if (it.unit === 'min') return;
+    const key = sid + ':' + idx;
+    if (tipShown[key]) return;
+    const exId = effEx(sid, +idx);
+    const lastKg = lastBefore(exId, sid);
+    if (!lastKg) return;
+    tipShown[key] = true;
+    const ex = getEx(exId);
+    banner({
+      icon: '💖',
+      title: t('last_time_t'),
+      msg: t('last_time_m', { kg: fmtKg(lastKg) }) + (ex ? ' (' + L(ex.name) + ')' : ''),
+      kind: 'tip', burst: 'mini', ms: 3200,
+    });
   }
   function sessionRecords(sd) {
     const st = sess(sd.id), out = [];
@@ -694,6 +724,10 @@
     }
   });
   $overlay.addEventListener('click', (e) => { if (e.target === $overlay) { $overlay.hidden = true; $overlay.innerHTML = ''; } });
+  document.addEventListener('toggle', (e) => {
+    const det = e.target;
+    if (det && det.classList && det.classList.contains('ex') && det.open && det.dataset.s) lastWeightTip(det);
+  }, true);
   window.addEventListener('hashchange', () => { clearInterval(restTimer); $rest.hidden = true; route(); });
 
   /* ---------- boot ---------- */

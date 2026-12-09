@@ -1780,6 +1780,1110 @@
             }
           }
         ]
+      },
+      {
+        "id": "s9",
+        "phase": 3,
+        "week": 5,
+        "title": {
+          "en": "Workout 9: Legs, push, pull",
+          "uk": "Тренування 9: Ноги, жим, тяга"
+        },
+        "focus": {
+          "en": "Whole body in one session: legs, chest and back, 4 sets each. Week 1 of the month: settle in, start from your records, focus on form.",
+          "uk": "Все тіло за одне тренування: ноги, груди й спина, по 4 підходи. Тиждень 1 місяця: входимо в ритм, стартуємо від рекордів, фокус на техніці."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s10",
+        "phase": 3,
+        "week": 5,
+        "title": {
+          "en": "Workout 10: Squat, row, shoulders",
+          "uk": "Тренування 10: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Squats, rows and shoulders. Strong basics, 4 sets each. Week 1 of the month: settle in, start from your records, focus on form.",
+          "uk": "Присідання, тяги й плечі. Сильна база, по 4 підходи. Тиждень 1 місяця: входимо в ритм, стартуємо від рекордів, фокус на техніці."
+        },
+        "items": [
+          {
+            "ex": "goblet-squat",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "dead-bug",
+            "sets": 2,
+            "reps": "8",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "8 on each side.",
+              "uk": "По 8 на кожну сторону."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s11",
+        "phase": 3,
+        "week": 5,
+        "title": {
+          "en": "Workout 11: Glutes, arms, posture",
+          "uk": "Тренування 11: Сідниці, руки, постава"
+        },
+        "focus": {
+          "en": "Glutes, arms and posture, a lighter and fun day, 4 sets each. Week 1 of the month: settle in, start from your records, focus on form.",
+          "uk": "Сідниці, руки й постава — легший і веселий день, по 4 підходи. Тиждень 1 місяця: входимо в ритм, стартуємо від рекордів, фокус на техніці."
+        },
+        "items": [
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "glute-bridge",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "Squeeze the glutes at the top.",
+              "uk": "Напруж сідниці вгорі."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Start from your last weight (check the hint). 4 slow, clean sets.",
+              "uk": "Почни з твоєї останньої ваги (дивись підказку). 4 повільні, чисті підходи."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s12",
+        "phase": 3,
+        "week": 6,
+        "title": {
+          "en": "Workout 12: Legs, push, pull",
+          "uk": "Тренування 12: Ноги, жим, тяга"
+        },
+        "focus": {
+          "en": "Whole body in one session: legs, chest and back, 4 sets each. Week 2: a little more than last time where it felt easy.",
+          "uk": "Все тіло за одне тренування: ноги, груди й спина, по 4 підходи. Тиждень 2: трохи більше, ніж минулого разу, де було легко."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s13",
+        "phase": 3,
+        "week": 6,
+        "title": {
+          "en": "Workout 13: Squat, row, shoulders",
+          "uk": "Тренування 13: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Squats, rows and shoulders. Strong basics, 4 sets each. Week 2: a little more than last time where it felt easy.",
+          "uk": "Присідання, тяги й плечі. Сильна база, по 4 підходи. Тиждень 2: трохи більше, ніж минулого разу, де було легко."
+        },
+        "items": [
+          {
+            "ex": "goblet-squat",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "dead-bug",
+            "sets": 2,
+            "reps": "8",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "8 on each side.",
+              "uk": "По 8 на кожну сторону."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s14",
+        "phase": 3,
+        "week": 6,
+        "title": {
+          "en": "Workout 14: Glutes, arms, posture",
+          "uk": "Тренування 14: Сідниці, руки, постава"
+        },
+        "focus": {
+          "en": "Glutes, arms and posture, a lighter and fun day, 4 sets each. Week 2: a little more than last time where it felt easy.",
+          "uk": "Сідниці, руки й постава — легший і веселий день, по 4 підходи. Тиждень 2: трохи більше, ніж минулого разу, де було легко."
+        },
+        "items": [
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "glute-bridge",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "Squeeze the glutes at the top.",
+              "uk": "Напруж сідниці вгорі."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add 1-2 reps or a little weight if the sets felt easy.",
+              "uk": "Додай 1-2 повторення або трохи ваги, якщо було легко."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s15",
+        "phase": 3,
+        "week": 7,
+        "title": {
+          "en": "Workout 15: Legs, push, pull",
+          "uk": "Тренування 15: Ноги, жим, тяга"
+        },
+        "focus": {
+          "en": "Whole body in one session: legs, chest and back, 4 sets each. Week 3: add about 2.5 kg where you can, keep it clean.",
+          "uk": "Все тіло за одне тренування: ноги, груди й спина, по 4 підходи. Тиждень 3: додай приблизно 2,5 кг де можеш, тримай техніку чистою."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s16",
+        "phase": 3,
+        "week": 7,
+        "title": {
+          "en": "Workout 16: Squat, row, shoulders",
+          "uk": "Тренування 16: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Squats, rows and shoulders. Strong basics, 4 sets each. Week 3: add about 2.5 kg where you can, keep it clean.",
+          "uk": "Присідання, тяги й плечі. Сильна база, по 4 підходи. Тиждень 3: додай приблизно 2,5 кг де можеш, тримай техніку чистою."
+        },
+        "items": [
+          {
+            "ex": "goblet-squat",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "dead-bug",
+            "sets": 2,
+            "reps": "8",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "8 on each side.",
+              "uk": "По 8 на кожну сторону."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s17",
+        "phase": 3,
+        "week": 7,
+        "title": {
+          "en": "Workout 17: Glutes, arms, posture",
+          "uk": "Тренування 17: Сідниці, руки, постава"
+        },
+        "focus": {
+          "en": "Glutes, arms and posture, a lighter and fun day, 4 sets each. Week 3: add about 2.5 kg where you can, keep it clean.",
+          "uk": "Сідниці, руки й постава — легший і веселий день, по 4 підходи. Тиждень 3: додай приблизно 2,5 кг де можеш, тримай техніку чистою."
+        },
+        "items": [
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "glute-bridge",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "Squeeze the glutes at the top.",
+              "uk": "Напруж сідниці вгорі."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Add about 2.5 kg if last week felt easy.",
+              "uk": "Додай приблизно 2,5 кг, якщо минулого тижня було легко."
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s18",
+        "phase": 3,
+        "week": 8,
+        "title": {
+          "en": "Workout 18: Legs, push, pull",
+          "uk": "Тренування 18: Ноги, жим, тяга"
+        },
+        "focus": {
+          "en": "Whole body in one session: legs, chest and back, 4 sets each. Week 4: peak! Chase one new record and celebrate the whole month.",
+          "uk": "Все тіло за одне тренування: ноги, груди й спина, по 4 підходи. Тиждень 4: пік! Женись за одним новим рекордом і відсвяткуй цілий місяць."
+        },
+        "items": [
+          {
+            "ex": "leg-press",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "lat-pulldown",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s19",
+        "phase": 3,
+        "week": 8,
+        "title": {
+          "en": "Workout 19: Squat, row, shoulders",
+          "uk": "Тренування 19: Присідання, тяга, плечі"
+        },
+        "focus": {
+          "en": "Squats, rows and shoulders. Strong basics, 4 sets each. Week 4: peak! Chase one new record and celebrate the whole month.",
+          "uk": "Присідання, тяги й плечі. Сильна база, по 4 підходи. Тиждень 4: пік! Женись за одним новим рекордом і відсвяткуй цілий місяць."
+        },
+        "items": [
+          {
+            "ex": "goblet-squat",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "seated-row",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "shoulder-press-machine",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "rdl",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "dead-bug",
+            "sets": 2,
+            "reps": "8",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "8 on each side.",
+              "uk": "По 8 на кожну сторону."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "s20",
+        "phase": 3,
+        "week": 8,
+        "title": {
+          "en": "Workout 20: Glutes, arms, posture",
+          "uk": "Тренування 20: Сідниці, руки, постава"
+        },
+        "focus": {
+          "en": "Glutes, arms and posture, a lighter and fun day, 4 sets each. Week 4: peak! Chase one new record and celebrate the whole month. Last workout of the month! 🎉",
+          "uk": "Сідниці, руки й постава — легший і веселий день, по 4 підходи. Тиждень 4: пік! Женись за одним новим рекордом і відсвяткуй цілий місяць. Останнє тренування місяця! 🎉"
+        },
+        "items": [
+          {
+            "ex": "hip-abduction",
+            "sets": 4,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "glute-bridge",
+            "sets": 3,
+            "reps": "15",
+            "unit": "reps",
+            "rest": 45,
+            "note": {
+              "en": "Squeeze the glutes at the top.",
+              "uk": "Напруж сідниці вгорі."
+            }
+          },
+          {
+            "ex": "chest-press",
+            "sets": 4,
+            "reps": "10",
+            "unit": "reps",
+            "rest": 90,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "biceps-curl-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "triceps-machine",
+            "sets": 4,
+            "reps": "12",
+            "unit": "reps",
+            "rest": 60,
+            "note": {
+              "en": "Peak week: try to beat your record on one move. You've got this!",
+              "uk": "Піковий тиждень: спробуй побити рекорд у одній вправі. Ти зможеш!"
+            }
+          },
+          {
+            "ex": "plank",
+            "sets": 2,
+            "reps": "30",
+            "unit": "sec",
+            "rest": 45,
+            "note": {
+              "en": "Knees down is okay.",
+              "uk": "Можна на колінах."
+            }
+          },
+          {
+            "ex": "stretch",
+            "sets": 1,
+            "reps": "3",
+            "unit": "min",
+            "rest": 0,
+            "note": {
+              "en": "",
+              "uk": ""
+            }
+          }
+        ]
       }
     ],
     "phases": [
@@ -1799,6 +2903,17 @@
         "welcome": {
           "en": "Phase 2 starts! You learned the moves, now we get stronger. New: biceps, triceps and the hip abduction machine. We use machines first, because they are safe and help you feel the form. No treadmill now: your walk to the gym is your warm-up. Make your first set lighter. I am with you on Telegram. 💖",
           "uk": "Починається фаза 2! Ти вивчила рухи, тепер стаємо сильнішими. Нове: біцепс, трицепс і тренажер для відведення стегон. Спочатку тренажери, бо вони безпечні й допомагають відчути техніку. Біговану доріжку прибираємо: дорога до залу вже розминка. Перший підхід роби легшим. Я з тобою в Telegram. 💖"
+        }
+      },
+      {
+        "id": 3,
+        "title": {
+          "en": "Phase 3: A month of strength",
+          "uk": "Фаза 3: Місяць сили"
+        },
+        "welcome": {
+          "en": "Welcome to your month of strength! 3 workouts a week, 4 sets on every weighted move. We start from your records: leg press 20, chest 10, lat pulldown 12.5, row 12.5, shoulders 5, RDL 5, hip abduction 20, triceps 10, biceps 2. The app shows your last weight so you always know where to start. Small steps, big wins. I am with you on Telegram. 💖",
+          "uk": "Ласкаво просимо в місяць сили! 3 тренування на тиждень, по 4 підходи в кожній вправі з вагою. Стартуємо від твоїх рекордів: жим ногами 20, груди 10, верхній блок 12,5, тяга 12,5, плечі 5, румунська тяга 5, відведення стегон 20, трицепс 10, біцепс 2. Застосунок показує твою останню вагу, тож ти завжди знаєш, з чого почати. Малі кроки — великі перемоги. Я з тобою в Telegram. 💖"
         }
       }
     ]
@@ -1825,6 +2940,22 @@
       "seated-row": 6.25,
       "shoulder-press-machine": 5,
       "rdl": 3
+    },
+    "s7": {
+      "leg-press": 20,
+      "hip-abduction": 20,
+      "chest-press": 10,
+      "lat-pulldown": 12.5,
+      "triceps-machine": 10
+    },
+    "s8": {
+      "leg-press": 20,
+      "seated-row": 12.5,
+      "shoulder-press-machine": 5,
+      "biceps-curl-machine": 2,
+      "db-curl": 2,
+      "hip-abduction": 20,
+      "rdl": 5
     }
   }
 }
