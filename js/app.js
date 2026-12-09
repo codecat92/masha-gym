@@ -262,13 +262,15 @@
     const tonnage = totalTonnage(), recs = recordCount();
     return `
       <section class="hero">
-        <div class="hero-fig"><div id="hero-fig" class="fig-box" data-anim="squat"></div></div>
-        <div class="hero-txt">
-          <span class="kicker">${cpi ? esc(L(cpi.title)) : t('your_plan')}</span>
-          <h1>${t('hello', { name: esc(p.name) })}</h1>
-          ${chip}
-          <p class="welcome">${esc(welcomeTxt)}</p>
+        <div class="hero-head">
+          <div class="hero-txt">
+            <span class="kicker">${cpi ? esc(L(cpi.title)) : t('your_plan')}</span>
+            <h1>${t('hello', { name: esc(p.name) })}</h1>
+            ${chip}
+          </div>
+          <div class="hero-fig"><div class="fig-box" data-anim="squat"></div></div>
         </div>
+        <p class="welcome">${esc(welcomeTxt)}</p>
       </section>
 
       <section class="stats">
