@@ -272,18 +272,23 @@
       const weeks = {};
       phaseSessions(pn).forEach((s) => (weeks[s.week] = weeks[s.week] || []).push(s));
       const head = multi || info ? `<h2 class="ph${phaseDone(pn) ? ' ph-done' : ''}">${info ? esc(L(info.title)) : t('phase_n', { n: pn })}${phaseDone(pn) ? ' ✓' : ''}</h2>` : '';
-      return head + Object.keys(weeks).map((w) => `
-      <h2 class="wk">${t('week_n', { n: w })}</h2>
-      ${weeks[w].map((s) => {
-        const st = state.sessions[s.id], d = st && st.done, c = countChecks(s.id);
-        const idx = sessions().indexOf(s) + 1;
-        return `<a class="card row${d ? ' is-done' : ''}" href="#/session/${esc(s.id)}">
-          <span class="stamp big${d ? ' on' : ''}">${HEART}<span>${idx}</span></span>
-          <span class="row-txt"><strong>${esc(L(s.title))}</strong>
-          <small>${t('approx_time', { n: estMinutes(s) })} · ${t('exercises_n', { n: s.items.length })}${!d && c ? ' · ' + t('sets_done', { done: c, total: totalSets(s) }) : ''}</small></span>
-          ${d ? `<span class="chip chip-ok">${t('done_badge')}</span>` : '<span class="chev">›</span>'}
-        </a>`;
-      }).join('')}`).join('');
+      return head + Object.keys(weeks).map((w) => {
+        const wkSess = weeks[w];
+        const wkDone = wkSess.length > 0 && wkSess.every((s) => state.sessions[s.id] && state.sessions[s.id].done);
+        return `<details class="wkbox${wkDone ? ' wk-done' : ''}"${wkDone ? '' : ' open'}>
+          <summary class="wk">${t('week_n', { n: w })}${wkDone ? ' ✓' : ''}<span class="wk-n">${wkSess.filter((s) => state.sessions[s.id] && state.sessions[s.id].done).length}/${wkSess.length}</span></summary>
+          <div class="wk-list">${wkSess.map((s) => {
+            const st = state.sessions[s.id], d = st && st.done, c = countChecks(s.id);
+            const idx = sessions().indexOf(s) + 1;
+            return `<a class="card row${d ? ' is-done' : ''}" href="#/session/${esc(s.id)}">
+              <span class="stamp big${d ? ' on' : ''}">${HEART}<span>${idx}</span></span>
+              <span class="row-txt"><strong>${esc(L(s.title))}</strong>
+              <small>${t('approx_time', { n: estMinutes(s) })} · ${t('exercises_n', { n: s.items.length })}${!d && c ? ' · ' + t('sets_done', { done: c, total: totalSets(s) }) : ''}</small></span>
+              ${d ? `<span class="chip chip-ok">${t('done_badge')}</span>` : '<span class="chev">›</span>'}
+            </a>`;
+          }).join('')}</div>
+        </details>`;
+      }).join('');
     }).join('');
   }
 
